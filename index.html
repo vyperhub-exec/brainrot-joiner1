@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brainrot Joiner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
+            background: #1a1a1a;
+            color: white;
+        }
+        button {
+            background: #00b894;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 20px;
+        }
+        .server-id {
+            background: #2d2d2d;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 18px;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 Brainrot Server Found</h1>
+    
+    <div class="server-id" id="serverId">Loading...</div>
+    <div class="server-id" id="brainrots"></div>
+    
+    <!-- THE BUTTON -->
+    <button onclick="joinServer()">🚀 JOIN</button>
+
+    <script>
+        // Get server ID from URL (example: yoursite.com?id=abc123&brainrots=La%20Vacca)
+        const urlParams = new URLSearchParams(window.location.search);
+        const serverId = urlParams.get('id') || 'No ID';
+        const brainrots = urlParams.get('brainrots') || 'Unknown';
+        
+        document.getElementById('serverId').innerText = 'Server: ' + serverId;
+        document.getElementById('brainrots').innerText = 'Brainrots: ' + brainrots.replace(/%20/g, ' ');
+        
+        function joinServer() {
+            const placeId = "109983668079237"; // Steal a Brainrot game ID
+            
+            // Try Delta first
+            window.location.href = `delta://placeId=${placeId}&gameInstanceId=${serverId}`;
+            
+            // Then try Roblox (this triggers the iOS prompt)
+            setTimeout(() => {
+                window.location.href = `roblox://placeId=${placeId}&gameInstanceId=${serverId}`;
+            }, 500);
+        }
+    </script>
+</body>
+</html>
